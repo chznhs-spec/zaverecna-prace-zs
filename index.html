@@ -6,9 +6,6 @@
     <title>Hlavní stránka | VLČR</title>
     <link rel="icon" type="image/png" href="logo_VLCR.png" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="pride.js"></script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7553703629533488"
-     crossorigin="anonymous"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,24 +13,26 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+
+    <script src="pride.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7553703629533488"
+     crossorigin="anonymous"></script>
+    <script src="layout.js" defer></script>
   </head>
   <body>
-    <section class="menu">
-      <a
-        href="index.html"
-        class="horizontal-flex"
-        style="justify-content: flex-start"
-      >
-        <img src="logo_VLCR.png" alt="Logo VLČR" class="logo" />
-        <p class="logo-placeholder">Vzdělaný lid České republiky</p>
-      </a>
-      <section class="menu-text">
-        <a href="projekt.html" class="menu-item">Projekty</a>
-        <a href="novinki.html" class="menu-item">Novinky</a>
-        <a href="nastym.html" class="menu-item">Náš tým</a>
-        <a href="kontakt.html" class="menu-item">Kontakt</a>
-      </section>
-    </section>
+    <div id="site-header">
+      <!-- Záloha, když je vypnutý JS. Po úspěšném načtení se nahradí header.html. -->
+      <noscript>
+        <nav aria-label="Hlavní menu">
+          <a href="index.html">Domů</a>
+          <a href="projekt.html">Projekty</a>
+          <a href="novinki.html">Novinky</a>
+          <a href="nastym.html">Náš tým</a>
+          <a href="kontakt.html">Kontakt</a>
+        </nav>
+      </noscript>
+    </div>
+
     <section class="content">
       <div class="horizontal-flex">
         <img
@@ -119,25 +118,15 @@
         <div class="feature-media slider">
           <div class="slides">
             <div class="slide"><img src="clanky/VF_2026_1.JPG" alt="Fotografie z akce 1" /></div>
-            <div class="slide"><img src="jaderné-setkání-1.jpg" alt="Fotografie z akce 2" /></div>
+            <div class="slide"><img src="clanky/media/jaderne-setkani-2026/15.jpeg" alt="Fotografie z akce 2" /></div>
             <div class="slide"><img src="clanky/media/linuxdays2026/10.jpg" alt="Fotografie z akce 4" /></div>
-            <div class="slide"><img src="jaderné-setkání-2.png" alt="Fotografie z akce 5" /></div>
+            <div class="slide"><img src="jaderné-setkání-1.jpg" alt="Fotografie z akce 5" /></div>
           </div>
         </div>
       </div>
-
       <div class="separator-full"></div>
-      <div class="reklama">
-          <img src="kancelar_2008.png" alt="" class="reklamobrazek">
-          <div class="kancltlactext">
-            <p class="kancl">Nový kancelářský balíček dostupný pro Windows, MacOS a Linux</p>
-            <a href="https://www.vzdelanylid.cz/kancelar" class="reklamni">Stáhnout</a>
-          </div>
-      </div>
-      <div class="separator-full"></div>
-      
 
-      <!-- Sekce: Děkujeme že vzděláváme -->
+      <!-- Sekce: Děkujeme, že vzděláváme -->
       <div class="feature-text" style="padding: 40px 0;">
         <h2 class="feature-title">Děkujeme, že vzděláváme</h2>
         <div class="separator"></div>
@@ -159,13 +148,9 @@
           </a>
         </div>
       </div>
-
-      <div class="separator-full"></div>
     </section>
-    <div class="botnik">
-      <footer class="botnik">
-        © 2025 - 2026 VLČR — Vzdělaný lid České republiky
-      </footer>
-    </div>
+
+    <!-- Footer je mimo .content, aby nebyl omezený jeho šířkou a paddingem -->
+    <div id="site-footer"></div>
   </body>
 </html>

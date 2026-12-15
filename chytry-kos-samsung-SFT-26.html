@@ -15,20 +15,21 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <script src="layout.js" defer></script>
   </head>
   <body>
-    <section class="menu">
-      <a href="index.html" class="horizontal-flex" style="justify-content: flex-start">
-        <img src="logo_VLCR.png" alt="Logo VLČR" class="logo" />
-        <p class="logo-placeholder">Vzdělaný lid České republiky</p>
-      </a>
-      <section class="menu-text">
-        <a href="projekt.html" class="menu-item">Projekty</a>
-        <a href="novinki.html" class="menu-item">Novinky</a>
-        <a href="nastym.html" class="menu-item">Náš tým</a>
-        <a href="kontakt.html" class="menu-item">Kontakt</a>
-      </section>
-    </section>
+    <!-- Header: sem ho vloží layout.js. Tento div musí být zavřený a prázdný. -->
+    <div id="site-header">
+      <noscript>
+        <nav aria-label="Hlavní menu">
+          <a href="index.html">Domů</a>
+          <a href="projekt.html">Projekty</a>
+          <a href="novinki.html">Novinky</a>
+          <a href="nastym.html">Náš tým</a>
+          <a href="kontakt.html">Kontakt</a>
+        </nav>
+      </noscript>
+    </div>
 
     <article class="novinka" style="margin-top: 130px; display: flex; flex-direction: column; align-items: center;">
       <h2 style="font-family: 'Trebuchet MS', sans-serif; text-align: center;">
@@ -42,7 +43,7 @@
         </p>
 
         <p style="font-family: 'Times New Roman', Times, serif">
-          Zařízení je postaveno na platformě mikrokontroléru ESP32 a využívá integrovanou kameru k analýze vhazovaných předmětů. Systém v reálném čase porovnává obraz s rozsáhlou databází, která byla vytvořena speciálně pro tento účel. Pokud koš vyhodnotit, že předmět směřuje do správné přihrádky, umožní jeho průchod. V opačném případě uživatele na chybu upozorní a odpad sám mechanicky roztřídí do příslušné části.
+          Zařízení je postaveno na platformě mikrokontroléru ESP32 a využívá integrovanou kameru k analýze vhazovaných předmětů. Systém v reálném čase porovnává obraz s rozsáhlou databází, která byla vytvořena speciálně pro tento účel. Pokud koš vyhodnotí, že předmět směřuje do správné přihrádky, umožní jeho průchod. V opačném případě uživatele na chybu upozorní a odpad sám mechanicky roztřídí do příslušné části.
         </p>
 
         <p style="font-family: 'Times New Roman', Times, serif">
@@ -60,9 +61,9 @@
 
       <div style="width: 60vw; margin-top: 20px; margin-bottom: 50px;">
         <div style="display: flex; justify-content: space-between; gap: 1.5vw; margin-bottom: 1.5vw;">
-          <img src="sft26_1.jpeg" alt="Kluci s košem" class="zoomable-img" style="width: 19vw; height: 19vw; border-radius: 10px; object-fit: cover;" onclick="openLightbox(this.src)" />
-          <img src="sft26_2.jpeg" alt="Přednášení" class="zoomable-img" style="width: 19vw; height: 19vw; border-radius: 10px; object-fit: cover;" onclick="openLightbox(this.src)" />
-          <img src="sft26_3.jpeg" alt="Robin my beloved" class="zoomable-img" style="width: 19vw; height: 19vw; border-radius: 10px; object-fit: cover;" onclick="openLightbox(this.src)" />
+          <img src="sft26_1.jpeg" alt="Členové VLČR s chytrým odpadkovým košem" class="zoomable-img" style="width: 19vw; height: 19vw; border-radius: 10px; object-fit: cover;" onclick="openLightbox(this.src)" />
+          <img src="sft26_2.jpeg" alt="Prezentace projektu na soutěži" class="zoomable-img" style="width: 19vw; height: 19vw; border-radius: 10px; object-fit: cover;" onclick="openLightbox(this.src)" />
+          <img src="sft26_3.jpeg" alt="Robin Josef Šafařík s prototypem" class="zoomable-img" style="width: 19vw; height: 19vw; border-radius: 10px; object-fit: cover;" onclick="openLightbox(this.src)" />
         </div>
       </div>
     </article>
@@ -71,12 +72,9 @@
       <img id="lightbox-img" src="" alt="Zvětšený náhled" />
     </div>
 
-    <div class="separator-full"></div>
-    <div class="botnik">
-      <footer class="botnik">
-        © 2025 - 2026 VLČR — Vzdělaný lid České republiky
-      </footer>
-    </div>
+
+    <!-- Footer: sem ho vloží layout.js (starý .botnik se maže) -->
+    <div id="site-footer"></div>
 
     <script src="fotky.js"></script>
   </body>

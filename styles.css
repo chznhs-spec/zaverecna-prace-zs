@@ -1409,3 +1409,183 @@ img { max-width: 100%; }
     width:100%;
   }
 }
+/* ============================================================
+ZÁPATÍ
+============================================================ */
+.vlcr-footer,
+.vlcr-footer * {
+  box-sizing: border-box;
+}
+
+.vlcr-footer {
+  display: block;
+  width: 100%;
+  background: #004251;
+  color: #eaf6f8;
+  font-family: "Manrope", "Roboto", system-ui, sans-serif;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin-top: 40px;
+}
+
+.vlcr-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px 22px;
+  display: grid;
+  grid-template-columns: 1.3fr 1.5fr 1fr;
+  gap: 20px 40px;
+  align-items: center;
+}
+
+.vlcr-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.vlcr-footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.vlcr-footer-logo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.vlcr-footer .vlcr-footer-tagline {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #cfe6ea;
+  text-align: left;
+  margin: 0;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.vlcr-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vlcr-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.vlcr-social-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #bff5d8;
+  transform: translateY(-2px);
+}
+
+.vlcr-footer-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8fe0cf;
+  margin: 0 0 10px;
+}
+
+.vlcr-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.vlcr-pill {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap; /* text tlačítka se nikdy nezalomí */
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+a.vlcr-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #bff5d8;
+}
+
+.vlcr-footer-link {
+  display: inline-block;
+  color: #eaf6f8;
+  font-size: 0.95rem;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  overflow-wrap: anywhere;
+}
+
+.vlcr-footer-link:hover {
+  border-bottom-color: #bff5d8;
+}
+
+.vlcr-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 32px;
+  background: #00323e;
+}
+
+.vlcr-footer-bottom-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: #8fb5bd;
+}
+
+/* Aktivní položka menu (používá layout.js) */
+.menu-item.is-active {
+  font-weight: 600;
+}
+
+.menu-item.is-active::after {
+  width: 100%;
+}
+
+/* Mobil a menší tablety: vždy POD výchozími pravidly, jinak je nepřebijí */
+@media (max-width: 900px) {
+  .vlcr-footer-inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 28px 20px 20px;
+    gap: 24px;
+  }
+
+  .vlcr-footer-bottom {
+    padding: 12px 20px;
+  }
+
+  .vlcr-footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+}
