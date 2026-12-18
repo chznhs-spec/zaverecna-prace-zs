@@ -68,5 +68,35 @@
       }
     });
   })();
+
+  (function () {
+  function hideGoogleFooterBar() {
+    var footer = document.querySelector('footer.vlcr-footer');
+    if (!footer) return false;
+
+    var hosts = footer.querySelectorAll('div');
+    for (var i = 0; i < hosts.length; i++) {
+      var sr = hosts[i].shadowRoot;
+      if (!sr) continue;
+
+      var ipr = sr.querySelector('.ipr-container');
+      if (ipr) {
+        ipr.style.setProperty('display', 'none', 'important');
+        return true;
+      }
+    }
+    return false;
+  }
+
+  if (hideGoogleFooterBar()) return;
+
+  var observer = new MutationObserver(function () {
+    if (hideGoogleFooterBar()) {
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
 </script>
 </body>
