@@ -93,3 +93,98 @@
     init();
   }
 })();
+
+(function () {
+function bindConsentButton() {
+  var btn = document.getElementById('vlcr-cookie-settings-btn');
+  if (!btn || btn.dataset.vlcrBound === 'true') return;
+  btn.dataset.vlcrBound = 'true';
+
+  function openConsentDialog() {
+    if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
+      window.googlefc.showRevocationMessage();
+    }
+  }
+
+  btn.addEventListener('click', openConsentDialog);
+
+  window.googlefc = window.googlefc || {};
+  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+  window.googlefc.callbackQueue.push({
+    CONSENT_API_READY: function () {
+      btn.dataset.cmpReady = 'true';
+    }
+  });
+}
+
+function hideIprHost(host) {
+  if (!host || !host.shadowRoot) return false;
+  var ipr = host.shadowRoot.querySelector('.ipr-container');
+  if (!ipr) return false;
+
+  if (!host.shadowRoot.getElementById('vlcr-hide-ipr-style')) {
+    var style = document.createElement('style');
+    style.id = 'vlcr-hide-ipr-style';
+    style.textContent = '.ipr-container{display:none!important;}';
+    host.shadowRoot.appendChild(style);
+  }
+
+  ipr.style.setProperty('display', 'none', 'important');
+  host.style.setProperty('display', 'none', 'important');
+  return true;
+}
+
+function sweep() {
+  bindConsentButton();
+
+  var found = false;
+  var hosts = document.querySelectorAll('footer.vlcr-footer > div, body > div');
+  for (var i = 0; i < hosts.length; i++) {
+    if (hideIprHost(hosts[i])) found = true;
+  }
+  return found;
+}
+
+function startWatcher() {
+  sweep();
+
+  var observer = new MutationObserver(function (mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var m = mutations[i];
+      if (m.type === 'attributes' && m.target && m.target.shadowRoot) {
+        hideIprHost(m.target);
+      } else if (m.addedNodes && m.addedNodes.length) {
+        sweep();
+      }
+    }
+  });
+
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['style']
+  });
+
+  var ticks = 0;
+  var timer = setInterval(function () {
+    sweep();
+    ticks++;
+    if (ticks >= 30) clearInterval(timer);
+  }, 500);
+
+  setTimeout(function () {
+    sweep();
+    observer.disconnect();
+    clearInterval(timer);
+  }, 20000);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startWatcher);
+} else {
+  startWatcher();
+}
+
+window.addEventListener('load', sweep);
+})();
