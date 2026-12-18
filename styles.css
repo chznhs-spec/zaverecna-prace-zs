@@ -1344,14 +1344,14 @@ img { max-width: 100%; }
 }
 
 .partner-logo-img {
-  height: 85px; /* Větší výška pro PC (původně byla zhruba taková) */
+  height: 85px; /* Větší výška pro PC*/
   width: auto;
   max-width: 200px;
   object-fit: contain;
   display: block;
 }
 
-/* Hover efekt se zvětšením */
+/* Hover efekt zvětšením */
 .partner-hover {
   display: inline-block;
   transition: transform 0.3s ease;
@@ -1487,11 +1487,11 @@ ZÁPATÍ - NGUYEN
 }
 .vlcr-cookie-btn:hover { color: #fff; }
 
-/* Aktivní položka menu (layout.js) */
+/* Aktivní polozka menu (layout.js) */
 .menu-item.is-active { font-weight: 600; }
 .menu-item.is-active::after { width: 100%; }
 
-/* Mobil – až POD výchozími pravidly, kompaktní (nízké) zápatí */
+/* Mobil – až POD výchozími pravidly */
 @media (max-width: 900px) {
   .vlcr-footer { margin-top: 24px; }
   .vlcr-footer-inner { grid-template-columns: 1fr; align-items: start; padding: 16px 20px 4px; gap: 14px; }
@@ -1535,4 +1535,10 @@ cursor: pointer;
 .vlcr-cookie-btn:hover,
 .vlcr-cookie-btn:focus-visible {
 opacity: 0.85;
+}
+
+/* FUJ FUJ GOOGLE PRUH - oh yesterday came suddenly. Why !he! had to go, I dont know, !he! wouldnt say. */
+.fc-footer-buttons-container,
+.fc-revoke-message-container {
+  display: none !important;
 }
