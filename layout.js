@@ -40,6 +40,18 @@
     });
   }
 
+  // Tlačítko je vidět vždy; okno se souhlasem otevře, jen když je Google CMP načtený.
+  function initCookieButton(container) {
+    const btn = container.querySelector("#vlcr-cookie-settings-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      const fc = window.googlefc;
+      if (fc && typeof fc.showRevocationMessage === "function") {
+        fc.showRevocationMessage();
+      }
+    });
+  }
+
   async function fetchPartial(name) {
     const response = await fetch(`${BASE}partials/${name}.html`);
     if (!response.ok) {
@@ -69,7 +81,10 @@
 
     // Oba požadavky běží paralelně.
     loadPartial("header", headerTarget, highlightActiveNav);
-    loadPartial("footer", footerTarget, fillYear);
+    loadPartial("footer", footerTarget, function (c) {
+      fillYear(c);
+      initCookieButton(c);
+    });
   }
 
   if (document.readyState === "loading") {

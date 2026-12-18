@@ -1409,147 +1409,62 @@ img { max-width: 100%; }
     width:100%;
   }
 }
-/* ============================================================
-ZÁPATÍ
-============================================================ */
-.vlcr-footer,
-.vlcr-footer * {
-  box-sizing: border-box;
-}
-
+/* ===========================================
+ZÁPATÍ - NGUYEN
+==============================================*/
 .vlcr-footer {
-  display: block;
-  width: 100%;
-  background: #004251;
-  color: #eaf6f8;
-  font-family: "Manrope", "Roboto", system-ui, sans-serif;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
   margin-top: 40px;
+  background: rgb(0, 66, 81);
+  color: #fff;
+  font-family: Manrope, Arial, Helvetica, sans-serif;
 }
-
 .vlcr-footer-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 28px 32px 22px;
+  padding: 28px 32px 20px;
   display: grid;
   grid-template-columns: 1.3fr 1.5fr 1fr;
   gap: 20px 40px;
   align-items: center;
 }
-
-.vlcr-footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.vlcr-footer-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-}
-
-.vlcr-footer-logo {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  object-fit: contain;
-  display: block;
-  margin: 0;
-}
-
-.vlcr-footer .vlcr-footer-tagline {
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: #cfe6ea;
-  text-align: left;
-  margin: 0;
-  hyphens: none;
-  -webkit-hyphens: none;
-}
-
-.vlcr-footer-social {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.vlcr-social-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-}
-
-.vlcr-social-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #bff5d8;
-  transform: translateY(-2px);
-}
-
+.vlcr-footer-brand { display: flex; align-items: center; gap: 14px; }
+.vlcr-footer-col { display: flex; flex-direction: column; align-items: flex-start; }
+.vlcr-footer .logo { width: 64px; height: 64px; margin: 0; flex-shrink: 0; }
+.vlcr-footer p { font-size: 1rem; text-align: left; margin: 0; color: #cfe6ea; }
 .vlcr-footer-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8fe0cf;
-  margin: 0 0 10px;
 }
-
-.vlcr-pill-group {
+.vlcr-footer-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
+  gap: 14px;
+  padding-bottom: 6px; /* místo pro stín tlačítek */
 }
-
-.vlcr-pill {
-  display: inline-block;
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.25;
-  white-space: nowrap; /* text tlačítka se nikdy nezalomí */
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+.vlcr-footer .button-17 {
+  width: auto;
+  min-height: 40px;
+  padding: 6px 20px;
+  font-size: 1rem;
 }
-
-a.vlcr-pill:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: #bff5d8;
-}
-
+.vlcr-footer .vlcr-icon { width: 44px; padding: 0; }
 .vlcr-footer-link {
-  display: inline-block;
-  color: #eaf6f8;
-  font-size: 0.95rem;
-  padding-bottom: 6px;
   margin-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  overflow-wrap: anywhere;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: #fff;
 }
-
-.vlcr-footer-link:hover {
-  border-bottom-color: #bff5d8;
-}
+.vlcr-footer-link:hover { opacity: 0.7; }
 
 .vlcr-footer-bottom {
+  background: #00323e;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding: 12px 32px;
-  background: #00323e;
 }
-
 .vlcr-footer-bottom-inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -1557,35 +1472,45 @@ a.vlcr-pill:hover {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: #8fb5bd;
 }
-
-/* Aktivní položka menu (používá layout.js) */
-.menu-item.is-active {
-  font-weight: 600;
+.vlcr-cookie-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-right: 1rem;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
+.vlcr-cookie-btn:hover { color: #fff; }
 
-.menu-item.is-active::after {
-  width: 100%;
-}
+/* Aktivní položka menu (layout.js) */
+.menu-item.is-active { font-weight: 600; }
+.menu-item.is-active::after { width: 100%; }
 
-/* Mobil a menší tablety: vždy POD výchozími pravidly, jinak je nepřebijí */
+/* Mobil – až POD výchozími pravidly, kompaktní (nízké) zápatí */
 @media (max-width: 900px) {
-  .vlcr-footer-inner {
-    grid-template-columns: 1fr;
-    align-items: start;
-    padding: 28px 20px 20px;
-    gap: 24px;
-  }
+  .vlcr-footer { margin-top: 24px; }
+  .vlcr-footer-inner { grid-template-columns: 1fr; align-items: start; padding: 16px 20px 4px; gap: 14px; }
+  .vlcr-footer .logo { width: 48px; height: 48px; }
+  .vlcr-footer p { font-size: 0.9rem; }
+  .vlcr-footer-label { margin-bottom: 6px; font-size: 0.7rem; }
 
-  .vlcr-footer-bottom {
-    padding: 12px 20px;
-  }
+  .vlcr-footer-buttons { gap: 8px; padding-bottom: 4px; }
+  .vlcr-footer .button-17 { min-height: 34px; padding: 4px 14px; font-size: 0.9rem; }
+  .vlcr-footer .vlcr-icon { width: 38px; padding: 0; }
 
-  .vlcr-footer-bottom-inner {
-    flex-direction: column;
-    text-align: center;
-    gap: 4px;
-  }
+  /* Kontakt: e-mail a ikony vedle sebe na jednom řádku */
+  .vlcr-footer-col:last-child { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+  .vlcr-footer-col:last-child .vlcr-footer-label { width: 100%; }
+  .vlcr-footer-link { margin-bottom: 0; font-size: 1.05rem; }
+
+  .vlcr-footer-bottom { padding: 8px 20px 10px; }
+  .vlcr-footer-bottom-inner { flex-direction: column; text-align: center; gap: 2px; font-size: 0.8rem; }
+  /* cookies a "Všechna práva" každé na svém řádku, na střed */
+  .vlcr-footer-bottom-inner > span:last-child { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .vlcr-cookie-btn { margin-right: 0; }
 }
