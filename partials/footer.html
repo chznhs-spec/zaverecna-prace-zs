@@ -49,6 +49,25 @@
 
 <script>
   (function () {
+    var btn = document.getElementById('vlcr-cookie-settings-btn');
+    if (btn) {
+      function openConsentDialog() {
+        if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
+          window.googlefc.showRevocationMessage();
+        }
+      }
+
+      btn.addEventListener('click', openConsentDialog);
+
+      window.googlefc = window.googlefc || {};
+      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+      window.googlefc.callbackQueue.push({
+        'CONSENT_API_READY': function () {
+          btn.dataset.cmpReady = 'true';
+        }
+      });
+    }
+
     function hideIprHost(host) {
       if (!host || !host.shadowRoot) return false;
       var ipr = host.shadowRoot.querySelector('.ipr-container');
@@ -95,7 +114,6 @@
       attributeFilter: ['style']
     });
 
-    // Pojistka pro opožděné vykreslení AdSense / CMP
     var ticks = 0;
     var timer = setInterval(function () {
       sweep();
