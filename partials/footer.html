@@ -37,11 +37,36 @@
   <div class="vlcr-footer-bottom">
     <div class="vlcr-footer-bottom-inner">
       <span>© 2025 – <span data-current-year>2026</span> Vzdělaný lid České republiky</span>
-      <span>
-        <button type="button" id="vlcr-cookie-settings-btn" class="vlcr-cookie-btn">Nastavení soukromí a cookies</button>
-        Všechna práva vyhrazena.
+      <span class="vlcr-footer-legal">
+        <button type="button" id="vlcr-cookie-settings-btn" class="vlcr-cookie-btn">
+          Nastavení soukromí a cookies
+        </button>
+        <span>Všechna práva vyhrazena.</span>
       </span>
     </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('vlcr-cookie-settings-btn');
+    if (!btn) return;
+
+    function openConsentDialog() {
+      if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
+        window.googlefc.showRevocationMessage();
+      }
+    }
+
+    btn.addEventListener('click', openConsentDialog);
+
+    window.googlefc = window.googlefc || {};
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push({
+      'CONSENT_API_READY': function () {
+        btn.dataset.cmpReady = 'true';
+      }
+    });
+  })();
+</script>
 </body>

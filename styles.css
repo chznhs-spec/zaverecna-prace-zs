@@ -1514,3 +1514,25 @@ ZÁPATÍ - NGUYEN
   .vlcr-footer-bottom-inner > span:last-child { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .vlcr-cookie-btn { margin-right: 0; }
 }
+
+.vlcr-footer-legal {
+display: inline-flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.5rem 1rem;
+}
+
+.vlcr-cookie-btn {
+background: none;
+border: 0;
+padding: 0;
+color: inherit;
+font: inherit;
+text-decoration: underline;
+cursor: pointer;
+}
+
+.vlcr-cookie-btn:hover,
+.vlcr-cookie-btn:focus-visible {
+opacity: 0.85;
+}
